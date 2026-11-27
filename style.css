@@ -9,6 +9,7 @@
     --accent-red: #ff334b;
     --accent-red-glow: rgba(255, 51, 75, 0.25);
     --accent-green: #2ea043;
+    --accent-green-glow: rgba(46, 160, 67, 0.22);
     --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
 }
 
@@ -47,10 +48,6 @@ header {
     position: relative;
     transition: transform 0.2s ease, border-color 0.3s ease;
     user-select: none;
-}
-
-header:hover {
-    border-color: var(--border-color);
 }
 
 header::before {
@@ -128,40 +125,56 @@ header::before {
     color: var(--accent-red);
 }
 
+/* --- ESTILO BASE CON RELIEVE PARA TODOS LOS BOTONES --- */
+.relief-btn {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    background: linear-gradient(180deg, #1a2c20 0%, #121f17 100%);
+    border: 1px solid var(--border-color);
+    border-bottom: 3px solid var(--accent-green);
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.relief-btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    background: linear-gradient(180deg, #213728 0%, #16251b 100%);
+    border-color: rgba(46, 160, 67, 0.7);
+    border-bottom-color: var(--accent-red);
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.45), 0 0 14px var(--accent-green-glow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.relief-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
 /* --- MENÚ DE VIÑETAS (PESTAÑAS) --- */
 .tabs-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.65rem;
     margin-bottom: 1.2rem;
 }
 
 .tab-btn {
     flex: 1 1 auto;
-    background: var(--card-bg);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
     padding: 0.85rem 1rem;
-    border-radius: 10px;
-    font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
     text-align: center;
 }
 
-.tab-btn:hover {
-    background: var(--card-hover);
-    color: #ffffff;
-    border-color: var(--accent-green);
-}
-
 .tab-btn.active {
-    background: var(--accent-red);
     color: #ffffff;
+    background: linear-gradient(180deg, #ff3d54 0%, #c91e34 100%);
     border-color: var(--accent-red);
-    box-shadow: 0 4px 15px var(--accent-red-glow);
+    border-bottom-color: #8f1121;
+    box-shadow: 0 5px 15px var(--accent-red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transform: translateY(-2px);
 }
 
@@ -317,46 +330,35 @@ h2::before {
 }
 
 .skills-grid {
-    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
+    gap: 0.75rem;
 }
 
-.skills-grid li {
-    font-family: var(--font-mono);
-    background: #152219;
-    color: var(--text-primary);
-    border: 1px solid var(--border-color);
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
+.skill-btn {
+    padding: 0.62rem 1.05rem;
     font-size: 0.88rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    user-select: none;
+    font-weight: 500;
 }
 
-.skills-grid li:hover {
-    border-color: var(--accent-green);
-    transform: translateY(-2px);
-}
-
-.skills-grid li.skill-selected {
-    background: var(--accent-red);
+.skill-btn.skill-selected {
     color: #ffffff;
+    background: linear-gradient(180deg, #ff3d54 0%, #c91e34 100%);
     border-color: var(--accent-red);
-    box-shadow: 0 4px 12px var(--accent-red-glow);
+    border-bottom-color: #8f1121;
+    box-shadow: 0 5px 14px var(--accent-red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-/* --- PANEL DE LENGUAJES Y FRAMEWORKS --- */
+/* --- PANEL DECORADO DE DETALLE DE HABILIDADES --- */
 .dev-stack-panel {
     display: none;
     margin-top: 1.25rem;
-    padding: 1.25rem;
-    background: #152219;
+    padding: 1.35rem;
+    background: linear-gradient(145deg, #152219 0%, #101913 100%);
     border: 1px solid var(--border-color);
-    border-left: 3px solid var(--accent-red);
-    border-radius: 10px;
+    border-left: 4px solid var(--accent-red);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     animation: fadeIn 0.25s ease;
 }
 
@@ -364,6 +366,48 @@ h2::before {
     display: block;
 }
 
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-title {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.panel-close {
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.panel-close:hover {
+    color: #ffffff;
+    border-color: var(--accent-red);
+    background: rgba(255, 51, 75, 0.15);
+}
+
+.skill-detail-desc {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+}
+
+.skill-detail-desc + .stack-group,
 .stack-group + .stack-group {
     margin-top: 1rem;
     padding-top: 1rem;
@@ -372,27 +416,65 @@ h2::before {
 
 .stack-group h3 {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: 0.8rem;
+    color: var(--accent-green);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 0.65rem;
+    letter-spacing: 0.7px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.stack-group h3::before {
+    content: "//";
+    color: var(--accent-red);
+    font-weight: bold;
 }
 
 .stack-tags {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+/* --- BOTONES INTERNOS PARA LENGUAJES, FRAMEWORKS Y OFFICE --- */
+.stack-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
     gap: 0.5rem;
 }
 
-.stack-tag {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-primary);
-    background: var(--card-bg);
-    border: 1px solid var(--accent-green);
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
+.stack-btn::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 7px var(--accent-green);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stack-btn:hover::before {
+    background: var(--accent-red);
+    box-shadow: 0 0 8px var(--accent-red);
+}
+
+.stack-btn.is-active {
+    color: #ffffff;
+    background: linear-gradient(180deg, #ff3d54 0%, #c91e34 100%);
+    border-color: var(--accent-red);
+    border-bottom-color: #8f1121;
+    box-shadow: 0 5px 14px var(--accent-red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.stack-btn.is-active::before {
+    background: #ffffff;
+    box-shadow: 0 0 7px #ffffff;
 }
 
 /* --- FOOTER --- */
@@ -417,15 +499,4 @@ footer {
     .contact-bar-centered {
         gap: 1rem;
     }
-}
-.skill-detail-desc {
-    font-size: 0.92rem;
-    color: var(--text-primary);
-    line-height: 1.55;
-}
-
-.skill-detail-desc + .stack-group {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-color);
 }
