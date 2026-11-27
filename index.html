@@ -17,7 +17,7 @@
                     Jheify Jhafeth Quijano Ruiz
                 </h1>
                 <p class="subtitle">Técnico Medio en Informática | Desarrollo de Software</p>
-                
+
                 <div class="contact-bar-centered">
                     <!-- Ubicación -->
                     <div class="contact-clickable">
@@ -25,7 +25,7 @@
                             📍 Barva, Heredia, Costa Rica
                         </a>
                     </div>
-                    
+
                     <!-- Teléfono -->
                     <div class="contact-clickable" onclick="copiarTelefonoDirecto(event)" title="¡Haz clic para copiar el número!">
                         📞 <span id="phone-text">6359-6515</span>
@@ -39,16 +39,16 @@
             </div>
         </header>
 
-        <!-- MENÚ DE VIÑETAS (SIN LA PESTAÑA DE PERFIL) -->
+        <!-- MENÚ DE VIÑETAS (SIN 'ACTIVE' INICIAL PARA COINCIDIR CON EL PERFIL) -->
         <nav class="tabs-nav">
-            <button class="tab-btn active" onclick="abrirPestana(event, 'experiencia')">💼 Experiencia y Prácticas</button>
+            <button class="tab-btn" onclick="abrirPestana(event, 'experiencia')">💼 Experiencia y Prácticas</button>
             <button class="tab-btn" onclick="abrirPestana(event, 'educacion')">🎓 Formación Académica</button>
             <button class="tab-btn" onclick="abrirPestana(event, 'habilidades')">⚡ Habilidades y Competencias</button>
         </nav>
 
         <!-- CONTENEDOR DE SECCIONES DINÁMICAS -->
         <main>
-            <!-- SECCIÓN 1: PERFIL PROFESIONAL (Activa por defecto al hacer clic en tu nombre) -->
+            <!-- SECCIÓN 1: PERFIL PROFESIONAL -->
             <section id="perfil" class="tab-content active">
                 <h2>Perfil Profesional</h2>
                 <div class="interactive-box" onclick="resaltarTexto(this)">
@@ -62,7 +62,7 @@
             <!-- SECCIÓN 2: EXPERIENCIA Y PRÁCTICAS -->
             <section id="experiencia" class="tab-content">
                 <h2>Experiencia Laboral y Prácticas</h2>
-                
+
                 <div class="timeline-item">
                     <div class="dot active-dot"></div>
                     <h3>Cajero y apoyo en mantenimiento de agujas de acceso</h3>
@@ -85,7 +85,7 @@
             <!-- SECCIÓN 3: FORMACIÓN ACADÉMICA -->
             <section id="educacion" class="tab-content">
                 <h2>Formación Académica</h2>
-                
+
                 <div class="edu-card">
                     <h3>Técnico Medio en Informática – Desarrollo de Software</h3>
                     <span class="fecha">IPEC de Santo Domingo de Heredia</span>
@@ -97,25 +97,29 @@
                     <span class="fecha">Liceo de Santo Domingo de Heredia</span>
                     <p class="status-ok">✔ Completado</p>
                 </div>
-<div class="edu-card">
-                    <h3>Ingles nivel 2</h3>
-                    <span class="fecha">Ipec Santo Domingo de Heredia</span>
-                    <p class="status-ok">✔ certificación obtenida</p>
+
+                <div class="edu-card">
+                    <h3>Inglés Nivel 2</h3>
+                    <span class="fecha">IPEC de Santo Domingo de Heredia</span>
+                    <p class="status-ok">✔ Certificación obtenida.</p>
                 </div>
             </section>
 
             <!-- SECCIÓN 4: HABILIDADES Y COMPETENCIAS -->
             <section id="habilidades" class="tab-content">
                 <h2>Habilidades y Competencias</h2>
-                <p class="hint-text">Toca cada habilidad para marcar tus favoritas o explorar:</p>
+                <p class="hint-text">Toca cualquier habilidad para ver su detalle:</p>
                 <ul class="skills-grid">
-                    <li onclick="toggleSkill(this)">💻 Desarrollo de Software</li>
-                    <li onclick="toggleSkill(this)">📊 Microsoft Office</li>
-                    <li onclick="toggleSkill(this)">🤝 Ventas y Servicio al Cliente</li>
-                    <li onclick="toggleSkill(this)">🚀 Trabajo en Equipo</li>
-                    <li onclick="toggleSkill(this)">🔍 Atención al Detalle</li>
-                    <li onclick="toggleSkill(this)">🧠 Responsabilidad y Aprendizaje</li>
+                    <li data-skill="dev" onclick="seleccionarHabilidad(this)">💻 Desarrollo de Software</li>
+                    <li data-skill="office" onclick="seleccionarHabilidad(this)">📊 Microsoft Office</li>
+                    <li data-skill="ventas" onclick="seleccionarHabilidad(this)">🤝 Ventas y Servicio al Cliente</li>
+                    <li data-skill="equipo" onclick="seleccionarHabilidad(this)">🚀 Trabajo en Equipo</li>
+                    <li data-skill="detalle" onclick="seleccionarHabilidad(this)">🔍 Atención al Detalle</li>
+                    <li data-skill="responsabilidad" onclick="seleccionarHabilidad(this)">🧠 Responsabilidad y Aprendizaje</li>
                 </ul>
+
+                <!-- PANEL DINÁMICO DE DETALLE DE HABILIDADES -->
+                <div id="skill-detail-panel" class="dev-stack-panel" aria-hidden="true"></div>
             </section>
         </main>
 
@@ -127,6 +131,49 @@
 
     <!-- LÓGICA DE INTERACTIVIDAD (JAVASCRIPT) -->
     <script>
+        const detallesHabilidades = {
+            dev: {
+                titulo: "💻 Desarrollo de Software",
+                descripcion: "Construcción de lógica de programación, interfaces web y proyectos con enfoque práctico.",
+                grupos: [
+                    {
+                        subtitulo: "Lenguajes de Programación",
+                        items: ["Python", "JavaScript", "Java", "C++", "HTML5"]
+                    },
+                    {
+                        subtitulo: "Frameworks y Herramientas",
+                        items: ["Node.js", "Capacitor"]
+                    }
+                ]
+            },
+            office: {
+                titulo: "📊 Microsoft Office",
+                descripcion: "Manejo de herramientas ofimáticas para documentación, organización de datos, reportes y presentaciones.",
+                grupos: [
+                    {
+                        subtitulo: "Herramientas de Office",
+                        items: ["Word", "Excel", "PowerPoint", "Outlook"]
+                    }
+                ]
+            },
+            ventas: {
+                titulo: "🤝 Ventas y Servicio al Cliente",
+                descripcion: "Trato cordial y resolutivo con el público, orientación al cliente y apoyo en procesos de caja y atención directa."
+            },
+            equipo: {
+                titulo: "🚀 Trabajo en Equipo",
+                descripcion: "Buena comunicación y coordinación con compañeros y jefaturas para resolver tareas y mantener la continuidad operativa."
+            },
+            detalle: {
+                titulo: "🔍 Atención al Detalle",
+                descripcion: "Revisión cuidadosa de datos, registros, código y procedimientos para prevenir errores y mantener calidad."
+            },
+            responsabilidad: {
+                titulo: "🧠 Responsabilidad y Aprendizaje",
+                descripcion: "Cumplimiento constante de obligaciones, adaptación rápida a nuevas herramientas y aprendizaje continuo en tecnología."
+            }
+        };
+
         function abrirPestana(evt, nombrePestana) {
             const contenidos = document.getElementsByClassName("tab-content");
             for (let i = 0; i < contenidos.length; i++) {
@@ -139,14 +186,12 @@
             }
 
             document.getElementById(nombrePestana).classList.add("active");
-            
-            // Si el evento viene de un botón del menú, activa el botón correspondiente
+
             if (evt && evt.currentTarget && evt.currentTarget.classList.contains("tab-btn")) {
                 evt.currentTarget.classList.add("active");
             }
         }
 
-        // Función específica para mostrar el perfil profesional al hacer clic en el nombre
         function mostrarPerfilDirecto() {
             const contenidos = document.getElementsByClassName("tab-content");
             for (let i = 0; i < contenidos.length; i++) {
@@ -158,7 +203,6 @@
                 botones[i].classList.remove("active");
             }
 
-            // Muestra la sección de perfil
             document.getElementById("perfil").classList.add("active");
         }
 
@@ -169,7 +213,7 @@
             const textoOriginal = elemento.innerText;
             elemento.innerText = "¡Copiado! ✅";
             elemento.style.color = "var(--accent-red)";
-            
+
             setTimeout(() => {
                 elemento.innerText = textoOriginal;
                 elemento.style.color = "";
@@ -180,9 +224,47 @@
             elemento.classList.toggle("highlighted");
         }
 
-        function toggleSkill(elemento) {
-            elemento.classList.toggle("skill-selected");
+        function seleccionarHabilidad(elemento) {
+            const clave = elemento.getAttribute("data-skill");
+            const data = detallesHabilidades[clave];
+            const panel = document.getElementById("skill-detail-panel");
+            const yaActiva = elemento.classList.contains("skill-selected");
+
+            // Limpia selecciones anteriores
+            const items = document.querySelectorAll(".skills-grid li");
+            items.forEach(item => item.classList.remove("skill-selected"));
+
+            if (yaActiva || !data) {
+                panel.classList.remove("open");
+                panel.setAttribute("aria-hidden", "true");
+                panel.innerHTML = "";
+                return;
+            }
+
+            elemento.classList.add("skill-selected");
+
+            let html = `<p class="skill-detail-desc">${data.descripcion}</p>`;
+
+            if (data.grupos && data.grupos.length > 0) {
+                data.grupos.forEach(grupo => {
+                    const tagsHtml = grupo.items
+                        .map(item => `<span class="stack-tag">${item}</span>`)
+                        .join("");
+
+                    html += `
+                        <div class="stack-group">
+                            <h3>${grupo.subtitulo}</h3>
+                            <div class="stack-tags">${tagsHtml}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            panel.innerHTML = html;
+            panel.classList.add("open");
+            panel.setAttribute("aria-hidden", "false");
         }
     </script>
 </body>
 </html>
+
