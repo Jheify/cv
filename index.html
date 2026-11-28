@@ -41,9 +41,9 @@
 
         <!-- MENÚ DE VIÑETAS (SIN 'ACTIVE' INICIAL PARA COINCIDIR CON EL PERFIL) -->
         <nav class="tabs-nav">
-            <button class="tab-btn" onclick="abrirPestana(event, 'experiencia')">💼 Experiencia y Prácticas</button>
-            <button class="tab-btn" onclick="abrirPestana(event, 'educacion')">🎓 Formación Académica</button>
-            <button class="tab-btn" onclick="abrirPestana(event, 'habilidades')">⚡ Habilidades y Competencias</button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'experiencia')">💼 Experiencia y Prácticas</button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'educacion')">🎓 Formación Académica</button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'habilidades')">⚡ Habilidades y Competencias</button>
         </nav>
 
         <!-- CONTENEDOR DE SECCIONES DINÁMICAS -->
@@ -109,14 +109,14 @@
             <section id="habilidades" class="tab-content">
                 <h2>Habilidades y Competencias</h2>
                 <p class="hint-text">Toca cualquier habilidad para ver su detalle:</p>
-                <ul class="skills-grid">
-                    <li data-skill="dev" onclick="seleccionarHabilidad(this)">💻 Desarrollo de Software</li>
-                    <li data-skill="office" onclick="seleccionarHabilidad(this)">📊 Microsoft Office</li>
-                    <li data-skill="ventas" onclick="seleccionarHabilidad(this)">🤝 Ventas y Servicio al Cliente</li>
-                    <li data-skill="equipo" onclick="seleccionarHabilidad(this)">🚀 Trabajo en Equipo</li>
-                    <li data-skill="detalle" onclick="seleccionarHabilidad(this)">🔍 Atención al Detalle</li>
-                    <li data-skill="responsabilidad" onclick="seleccionarHabilidad(this)">🧠 Responsabilidad y Aprendizaje</li>
-                </ul>
+                <div class="skills-grid">
+                    <button type="button" class="skill-btn relief-btn" data-skill="dev" onclick="seleccionarHabilidad(this)">💻 Desarrollo de Software</button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="office" onclick="seleccionarHabilidad(this)">📊 Microsoft Office</button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="ventas" onclick="seleccionarHabilidad(this)">🤝 Ventas y Servicio al Cliente</button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="equipo" onclick="seleccionarHabilidad(this)">🚀 Trabajo en Equipo</button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="detalle" onclick="seleccionarHabilidad(this)">🔍 Atención al Detalle</button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="responsabilidad" onclick="seleccionarHabilidad(this)">🧠 Responsabilidad y Aprendizaje</button>
+                </div>
 
                 <!-- PANEL DINÁMICO DE DETALLE DE HABILIDADES -->
                 <div id="skill-detail-panel" class="dev-stack-panel" aria-hidden="true"></div>
@@ -224,37 +224,52 @@
             elemento.classList.toggle("highlighted");
         }
 
+        function cerrarPanelHabilidad() {
+            const panel = document.getElementById("skill-detail-panel");
+            const items = document.querySelectorAll(".skill-btn");
+            items.forEach(item => item.classList.remove("skill-selected"));
+            panel.classList.remove("open");
+            panel.setAttribute("aria-hidden", "true");
+            panel.innerHTML = "";
+        }
+
+        function alternarBotonStack(boton) {
+            boton.classList.toggle("is-active");
+        }
+
         function seleccionarHabilidad(elemento) {
             const clave = elemento.getAttribute("data-skill");
             const data = detallesHabilidades[clave];
             const panel = document.getElementById("skill-detail-panel");
             const yaActiva = elemento.classList.contains("skill-selected");
 
-            // Limpia selecciones anteriores
-            const items = document.querySelectorAll(".skills-grid li");
-            items.forEach(item => item.classList.remove("skill-selected"));
-
             if (yaActiva || !data) {
-                panel.classList.remove("open");
-                panel.setAttribute("aria-hidden", "true");
-                panel.innerHTML = "";
+                cerrarPanelHabilidad();
                 return;
             }
 
+            const items = document.querySelectorAll(".skill-btn");
+            items.forEach(item => item.classList.remove("skill-selected"));
             elemento.classList.add("skill-selected");
 
-            let html = `<p class="skill-detail-desc">${data.descripcion}</p>`;
+            let html = `
+                <div class="panel-header">
+                    <span class="panel-title">${data.titulo}</span>
+                    <button type="button" class="panel-close" onclick="cerrarPanelHabilidad()">Cerrar ✕</button>
+                </div>
+                <p class="skill-detail-desc">${data.descripcion}</p>
+            `;
 
             if (data.grupos && data.grupos.length > 0) {
                 data.grupos.forEach(grupo => {
-                    const tagsHtml = grupo.items
-                        .map(item => `<span class="stack-tag">${item}</span>`)
+                    const botonesHtml = grupo.items
+                        .map(item => `<button type="button" class="stack-btn relief-btn" onclick="alternarBotonStack(this)">${item}</button>`)
                         .join("");
 
                     html += `
                         <div class="stack-group">
                             <h3>${grupo.subtitulo}</h3>
-                            <div class="stack-tags">${tagsHtml}</div>
+                            <div class="stack-tags">${botonesHtml}</div>
                         </div>
                     `;
                 });
@@ -267,4 +282,3 @@
     </script>
 </body>
 </html>
-
