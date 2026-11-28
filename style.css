@@ -250,6 +250,49 @@ h2::before {
     color: var(--text-secondary);
 }
 
+/* --- SECCIÓN DE DESCARGA DE CV --- */
+.cv-download-section {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.cv-download-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.85rem;
+}
+
+.cv-download-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.download-btn {
+    text-decoration: none;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom-color: var(--accent-red);
+}
+
+.download-btn:hover {
+    border-bottom-color: var(--accent-green);
+}
+
+.download-btn-word {
+    border-bottom-color: var(--accent-green);
+}
+
+.download-btn-word:hover {
+    border-bottom-color: var(--accent-red);
+}
+
 /* --- LÍNEA DE TIEMPO (EXPERIENCIA) --- */
 .timeline-item {
     position: relative;
@@ -498,5 +541,13 @@ footer {
 
     .contact-bar-centered {
         gap: 1rem;
+    }
+
+    .cv-download-buttons {
+        flex-direction: column;
+    }
+
+    .download-btn {
+        justify-content: center;
     }
 }
