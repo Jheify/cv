@@ -1,13 +1,26 @@
-/* --- VARIABLES DE COLOR (PALETA MINIMALISTA CLARA) --- */
+/* --- VARIABLES DE COLOR (MORADO + NEGRO + LÍNEAS BLANCAS) --- */
 :root {
-    --bg-main: #F8FAFC;
-    --bg-surface: #FFFFFF;
-    --text-primary: #1F2937;
-    --text-secondary: #64748B;
-    --primary-color: #176B78;
-    --primary-hover: #125560;
-    --accent-color: #C65D32;
-    --border-color: #E2E8F0;
+    --bg-black: #09080d;
+    --bg-surface: #120f1c;
+    --bg-elevated: #191526;
+    --purple-main: #7c3aed;
+    --purple-bright: #a855f7;
+    --purple-soft: #c4b5fd;
+    --purple-dark: #3b1d6e;
+    --line-white: #ffffff;
+    --line-white-soft: rgba(255, 255, 255, 0.24);
+    --line-white-subtle: rgba(255, 255, 255, 0.12);
+    --text-white: #ffffff;
+    --text-muted: #d4cce8;
+
+    /* Colores específicos para iconos técnicos */
+    --ico-cyan: #38bdf8;
+    --ico-emerald: #34d399;
+    --ico-amber: #fbbf24;
+    --ico-rose: #fb7185;
+    --ico-sky: #60a5fa;
+    --ico-violet: #c084fc;
+
     --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
 }
 
@@ -22,8 +35,9 @@
 body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
-    color: var(--text-primary);
-    background-color: var(--bg-main);
+    color: var(--text-white);
+    background-color: var(--bg-black);
+    background-image: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.2), transparent 55%);
     padding: 2rem 1rem;
     display: flex;
     justify-content: center;
@@ -35,22 +49,42 @@ body {
     max-width: 850px;
 }
 
+/* --- ICONOS DE COLORES EN ESPECÍFICO --- */
+[class^="ico-"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+[class^="ico-"] svg {
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.ico-cyan { color: var(--ico-cyan); }
+.ico-emerald { color: var(--ico-emerald); }
+.ico-amber { color: var(--ico-amber); }
+.ico-rose { color: var(--ico-rose); }
+.ico-sky { color: var(--ico-sky); }
+.ico-violet { color: var(--ico-violet); }
+
 /* --- ENCABEZADO --- */
 header {
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--line-white-soft);
+    border-top: 2px solid var(--line-white);
     padding: 2rem;
-    border-radius: 12px;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 2px 10px rgba(31, 41, 55, 0.05);
-    position: relative;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 14px;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
     user-select: none;
 }
 
 header:hover {
-    border-color: var(--border-color);
-    box-shadow: 0 6px 18px rgba(31, 41, 55, 0.07);
+    border-color: var(--purple-bright);
+    box-shadow: 0 12px 34px rgba(124, 58, 237, 0.22);
 }
 
 .header-center {
@@ -59,7 +93,7 @@ header:hover {
 
 .header-center h1 {
     font-size: 2.15rem;
-    color: var(--text-primary);
+    color: var(--text-white);
     font-weight: 700;
     margin-bottom: 0.35rem;
     display: inline-block;
@@ -67,12 +101,13 @@ header:hover {
 }
 
 .header-center h1:hover {
-    color: var(--primary-color);
+    color: var(--purple-soft);
 }
 
 .header-center .subtitle {
-    font-size: 1.05rem;
-    color: var(--primary-color);
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+    color: var(--purple-soft);
     font-weight: 600;
     margin-bottom: 1.4rem;
 }
@@ -82,101 +117,108 @@ header:hover {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1.85rem;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border-color);
+    gap: 1.8rem;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--line-white-soft);
     padding-top: 1.15rem;
 }
 
 /* --- CONTACTO INTERACTIVO --- */
 .contact-clickable {
     cursor: pointer;
-    color: var(--text-secondary);
+    color: var(--text-muted);
     transition: color 0.2s ease;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.45rem;
 }
 
 .contact-clickable:hover {
-    color: var(--primary-color);
+    color: var(--text-white);
 }
 
 .contact-clickable a {
-    color: var(--primary-color);
+    color: var(--text-muted);
     text-decoration: none;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     transition: color 0.2s ease;
 }
 
 .contact-clickable a:hover {
-    color: var(--primary-hover);
+    color: var(--text-white);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--line-white);
+    text-underline-offset: 4px;
 }
 
-/* --- ESTILO BASE DE BOTONES --- */
+/* --- BOTONES CON RELIEVE MORADO Y BORDE BLANCO --- */
 .relief-btn {
-    font-family: inherit;
-    font-weight: 600;
-    border-radius: 8px;
+    font-family: var(--font-mono);
+    color: var(--text-white);
+    background: linear-gradient(180deg, #251742 0%, #160e29 100%);
+    border: 1px solid var(--line-white-soft);
+    border-bottom: 2px solid var(--line-white);
+    border-radius: 10px;
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* --- MENÚ DE NAVEGACIÓN / PESTAÑAS --- */
+.relief-btn:hover {
+    background: linear-gradient(180deg, var(--purple-main) 0%, #5b21b6 100%);
+    border-color: var(--line-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+}
+
+.relief-btn:active {
+    transform: translateY(1px);
+}
+
+/* --- MENÚ DE PESTAÑAS --- */
 .tabs-nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.2rem;
+    padding: 0.6rem;
     background-color: var(--bg-surface);
-    padding: 0.65rem;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--line-white-soft);
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
 }
 
 .tab-btn {
     flex: 1 1 auto;
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    text-align: center;
-    color: var(--text-primary);
-    background-color: transparent;
-    border: 1px solid transparent;
-}
-
-.tab-btn:hover {
-    color: var(--primary-color);
-    background-color: var(--bg-main);
-    border-color: var(--border-color);
+    padding: 0.78rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
 }
 
 .tab-btn.active {
-    color: var(--bg-surface);
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    box-shadow: 0 2px 6px rgba(23, 107, 120, 0.2);
-}
-
-.tab-btn.active:hover {
-    color: var(--bg-surface);
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
+    color: var(--text-white);
+    background: linear-gradient(180deg, var(--purple-bright) 0%, var(--purple-main) 100%);
+    border-color: var(--line-white);
+    border-bottom: 2px solid var(--line-white);
+    box-shadow: 0 5px 16px rgba(124, 58, 237, 0.4);
 }
 
 /* --- CONTENIDO DE LAS PESTAÑAS --- */
 .tab-content {
     display: none;
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border: 1px solid var(--line-white-soft);
+    border-radius: 14px;
     padding: 2rem;
-    box-shadow: 0 2px 10px rgba(31, 41, 55, 0.05);
-    animation: fadeIn 0.25s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    animation: fadeIn 0.28s ease;
 }
 
 .tab-content.active {
@@ -186,7 +228,7 @@ header:hover {
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(4px);
+        transform: translateY(6px);
     }
     to {
         opacity: 1;
@@ -195,134 +237,125 @@ header:hover {
 }
 
 h2 {
-    font-size: 1.2rem;
-    color: var(--text-primary);
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    margin-bottom: 1.15rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 1.12rem;
+    color: var(--text-white);
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line-white-soft);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
 }
 
 h2::before {
-    content: "";
-    width: 4px;
-    height: 1.1rem;
-    border-radius: 2px;
-    background-color: var(--primary-color);
-    display: inline-block;
+    content: ">";
+    color: var(--purple-bright);
+    font-weight: 700;
 }
 
-/* --- SECCIÓN DE PRESENTACIÓN / PERFIL --- */
+/* --- PERFIL PROFESIONAL --- */
 .interactive-box {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    padding: 1.4rem 1.5rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--line-white-subtle);
+    border-left: 3px solid var(--line-white);
+    padding: 1.45rem 1.55rem;
     border-radius: 10px;
     cursor: pointer;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .interactive-box p {
-    color: var(--text-primary);
-    font-size: 1rem;
+    color: var(--text-white);
+    font-size: 0.98rem;
 }
 
 .interactive-box:hover {
-    border-color: var(--primary-color);
+    border-color: var(--line-white-soft);
+    background-color: #201a33;
 }
 
 .interactive-box.highlighted {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(23, 107, 120, 0.12);
-}
-
-.interactive-box.highlighted p {
-    color: var(--primary-hover);
-    font-weight: 500;
+    border-color: var(--line-white);
+    background-color: #261b3d;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.28);
 }
 
 .mini-tip {
-    display: block;
-    margin-top: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
     font-size: 0.8rem;
     font-family: var(--font-mono);
-    color: var(--primary-color);
+    color: var(--purple-soft);
 }
 
-/* --- SECCIÓN DE DESCARGA DE CV --- */
+/* --- BOTÓN CENTRADO DE DESCARGA DE CV --- */
 .cv-download-section {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border-color);
+    margin-top: 1.6rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line-white-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .cv-download-label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin-bottom: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
 }
 
 .cv-download-buttons {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.85rem;
 }
 
-/* Botón principal: azul petróleo con texto blanco */
 .download-btn {
     text-decoration: none;
-    padding: 0.72rem 1.3rem;
+    padding: 0.78rem 1.5rem;
     font-size: 0.9rem;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    color: var(--bg-surface);
-    background-color: var(--primary-color);
-    border: 1px solid var(--primary-color);
-    box-shadow: 0 2px 6px rgba(23, 107, 120, 0.18);
+    background: linear-gradient(180deg, var(--purple-main) 0%, #5b21b6 100%);
+    border-color: var(--line-white-soft);
+    border-bottom: 2px solid var(--line-white);
 }
 
 .download-btn:hover {
-    color: var(--bg-surface);
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
-    box-shadow: 0 4px 10px rgba(18, 85, 96, 0.24);
+    background: linear-gradient(180deg, var(--purple-bright) 0%, var(--purple-main) 100%);
+    border-color: var(--line-white);
 }
 
-/* Botón secundario: transparente con borde y texto azul petróleo */
-.download-btn-word {
-    color: var(--primary-color);
-    background-color: transparent;
-    border: 1px solid var(--primary-color);
-    box-shadow: none;
-}
-
-.download-btn-word:hover {
-    color: var(--bg-surface);
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
-}
-
-/* --- EXPERIENCIA LABORAL Y PRÁCTICAS --- */
+/* --- EXPERIENCIA LABORAL --- */
 .timeline-item {
     position: relative;
-    padding: 1.15rem 1.25rem 1.15rem 2.1rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
+    padding: 1.1rem 1.25rem 1.1rem 2rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--line-white-subtle);
+    border-left: 2px solid var(--line-white);
     border-radius: 10px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.04);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 1.1rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .timeline-item:hover {
-    border-color: var(--primary-color);
-    box-shadow: 0 4px 12px rgba(31, 41, 55, 0.06);
+    transform: translateX(4px);
+    border-color: var(--line-white-soft);
 }
 
 .timeline-item:last-child {
@@ -331,29 +364,30 @@ h2::before {
 
 .dot {
     position: absolute;
-    left: 0.85rem;
-    top: 1.45rem;
-    width: 9px;
-    height: 9px;
+    left: -6px;
+    top: 1.38rem;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background-color: var(--primary-color);
+    background-color: var(--purple-bright);
+    border: 1px solid var(--line-white);
 }
 
 .active-dot {
-    background-color: var(--accent-color);
+    background-color: var(--ico-emerald);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.65);
 }
 
 .timeline-item h3,
 .edu-card h3 {
     font-size: 1.08rem;
-    color: var(--text-primary);
-    font-weight: 700;
+    color: var(--text-white);
 }
 
 .fecha {
     font-family: var(--font-mono);
     font-size: 0.84rem;
-    color: var(--text-secondary);
+    color: var(--purple-soft);
     display: block;
     margin-top: 0.25rem;
 }
@@ -370,27 +404,25 @@ h2::before {
     position: relative;
     padding-left: 1.15rem;
     font-size: 0.94rem;
-    color: var(--text-primary);
+    color: var(--text-white);
 }
 
 .job-details li::before {
-    content: "•";
+    content: "—";
     position: absolute;
-    left: 0.25rem;
-    color: var(--primary-color);
-    font-weight: 700;
+    left: 0;
+    color: var(--line-white);
 }
 
 /* --- FORMACIÓN ACADÉMICA --- */
 .edu-card {
-    background-color: var(--bg-surface);
+    background-color: var(--bg-elevated);
     padding: 1.2rem 1.35rem;
     border-radius: 10px;
-    border: 1px solid var(--border-color);
-    border-left: 4px solid var(--primary-color);
+    border: 1px solid var(--line-white-subtle);
+    border-left: 3px solid var(--line-white);
     margin-bottom: 1rem;
-    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.04);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .edu-card:last-child {
@@ -398,23 +430,26 @@ h2::before {
 }
 
 .edu-card:hover {
-    border-color: var(--primary-color);
-    border-left-color: var(--primary-hover);
-    box-shadow: 0 4px 12px rgba(31, 41, 55, 0.06);
+    transform: translateX(4px);
+    border-color: var(--line-white-soft);
 }
 
 .status-ok {
     font-size: 0.86rem;
-    color: var(--primary-color);
-    margin-top: 0.45rem;
-    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
 }
 
 /* --- HABILIDADES INTERACTIVAS --- */
 .hint-text {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
+    font-size: 0.86rem;
+    color: var(--text-muted);
     margin-bottom: 1rem;
+    font-family: var(--font-mono);
 }
 
 .skills-grid {
@@ -425,29 +460,19 @@ h2::before {
 
 .skill-btn {
     padding: 0.65rem 1.05rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--primary-color);
-    background-color: transparent;
-    border: 1px solid var(--primary-color);
-}
-
-.skill-btn:hover {
-    color: var(--bg-surface);
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
+    font-size: 0.86rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
 }
 
 .skill-btn.skill-selected {
-    color: var(--bg-surface);
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    box-shadow: 0 2px 6px rgba(23, 107, 120, 0.2);
-}
-
-.skill-btn.skill-selected:hover {
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
+    color: var(--text-white);
+    background: linear-gradient(180deg, var(--purple-bright) 0%, var(--purple-main) 100%);
+    border-color: var(--line-white);
+    border-bottom: 2px solid var(--line-white);
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.38);
 }
 
 /* --- PANEL DE DETALLE DE HABILIDADES --- */
@@ -455,12 +480,12 @@ h2::before {
     display: none;
     margin-top: 1.25rem;
     padding: 1.35rem;
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-left: 4px solid var(--accent-color);
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.05);
-    animation: fadeIn 0.2s ease;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--line-white-soft);
+    border-left: 3px solid var(--line-white);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.25s ease;
 }
 
 .dev-stack-panel.open {
@@ -474,37 +499,36 @@ h2::before {
     gap: 0.75rem;
     margin-bottom: 0.65rem;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--line-white-soft);
 }
 
 .panel-title {
-    font-size: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--text-white);
 }
 
 .panel-close {
     background-color: var(--bg-surface);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    border: 1px solid var(--line-white-soft);
     border-radius: 6px;
-    padding: 0.25rem 0.6rem;
+    padding: 0.22rem 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 600;
     cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .panel-close:hover {
-    color: var(--accent-color);
-    border-color: var(--accent-color);
-    background-color: var(--bg-surface);
+    border-color: var(--line-white);
+    background-color: var(--purple-main);
 }
 
 .skill-detail-desc {
-    font-size: 0.95rem;
-    color: var(--text-primary);
+    font-size: 0.94rem;
+    color: var(--text-white);
     line-height: 1.55;
 }
 
@@ -512,73 +536,74 @@ h2::before {
 .stack-group + .stack-group {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid var(--line-white-subtle);
 }
 
 .stack-group h3 {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    color: var(--primary-color);
+    color: var(--purple-soft);
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.stack-group h3::before {
+    content: "//";
+    color: var(--line-white);
+    font-weight: bold;
 }
 
 .stack-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.65rem;
 }
 
 /* --- BOTONES INTERNOS DE STACK --- */
 .stack-btn {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    padding: 0.5rem 0.95rem;
-    border-radius: 8px;
-    color: var(--text-primary);
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
+    padding: 0.52rem 0.95rem;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
 }
 
 .stack-btn::before {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background-color: var(--primary-color);
-    transition: background-color 0.2s ease;
-}
-
-.stack-btn:hover {
-    color: var(--primary-color);
-    border-color: var(--primary-color);
+    background-color: var(--purple-bright);
+    border: 1px solid var(--line-white);
 }
 
 .stack-btn.is-active {
-    color: var(--bg-surface);
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
+    color: var(--text-white);
+    background: linear-gradient(180deg, var(--purple-bright) 0%, var(--purple-main) 100%);
+    border-color: var(--line-white);
 }
 
 .stack-btn.is-active::before {
-    background-color: var(--accent-color);
+    background-color: var(--text-white);
 }
 
-/* --- PIE DE PÁGINA --- */
+/* --- PIE DE PÁGINA INTEGRADO AL FONDO --- */
 footer {
     text-align: center;
-    font-size: 0.88rem;
-    color: var(--bg-surface);
-    background-color: var(--primary-hover);
-    border: 1px solid var(--primary-hover);
-    border-radius: 10px;
-    padding: 1rem 1.25rem;
-    margin-top: 1.5rem;
-    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 1.75rem 0.5rem 0.5rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.4px;
 }
 
 /* --- RESPONSIVO --- */
@@ -606,10 +631,10 @@ footer {
     }
 
     .cv-download-buttons {
-        flex-direction: column;
+        width: 100%;
     }
 
     .download-btn {
-        justify-content: center;
+        width: 100%;
     }
 }
