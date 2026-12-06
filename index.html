@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jheify Jhafeth Quijano Ruiz - Portafolio Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- ENCABEZADO CON NOMBRE INTERACTIVO -->
+        <header id="header-card">
+            <div class="header-center">
+                <!-- Al hacer clic en tu nombre, se abre automáticamente el perfil profesional -->
+                <h1 onclick="mostrarPerfilDirecto()" style="cursor: pointer;" title="Haz clic para ver mi perfil profesional">
+                    Jheify Jhafeth Quijano Ruiz
+                </h1>
+                <p class="subtitle">Técnico Medio en Informática | Desarrollo de Software</p>
+
+                <div class="contact-bar-centered">
+                    <!-- Ubicación -->
+                    <div class="contact-clickable">
+                        <a href="https://www.google.com/maps/place/Barva,+Heredia+Province,+Costa+Rica" target="_blank" onclick="event.stopPropagation()" title="Ver ubicación en Google Maps">
+                            <span class="ico-cyan" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </span>
+                            Barva, Heredia, Costa Rica
+                        </a>
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="contact-clickable" onclick="copiarTelefonoDirecto(event)" title="¡Haz clic para copiar el número!">
+                        <span class="ico-emerald" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </span>
+                        <span id="phone-text">6359-6515</span>
+                    </div>
+
+                    <!-- Correo -->
+                    <div class="contact-clickable">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Jheyfi2000@gmail.com" target="_blank" onclick="event.stopPropagation()" title="Enviar correo mediante Gmail">
+                            <span class="ico-amber" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                            </span>
+                            Jheyfi2000@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENÚ DE VIÑETAS (SIN 'ACTIVE' INICIAL PARA COINCIDIR CON EL PERFIL) -->
+        <nav class="tabs-nav">
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'experiencia')">
+                <span class="ico-cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </span>
+                Experiencia y Prácticas
+            </button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'educacion')">
+                <span class="ico-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                </span>
+                Formación Académica
+            </button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'habilidades')">
+                <span class="ico-emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </span>
+                Habilidades y Competencias
+            </button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'proyectos')">
+                <span class="ico-violet" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </span>
+                Proyectos
+            </button>
+        </nav>
+
+        <!-- CONTENEDOR DE SECCIONES DINÁMICAS -->
+        <main>
+            <!-- SECCIÓN 1: PERFIL PROFESIONAL -->
+            <section id="perfil" class="tab-content active">
+                <h2>Perfil Profesional</h2>
+                <div class="interactive-box" onclick="resaltarTexto(this)">
+                    <p>
+                        Técnico Medio en Informática con especialidad en Desarrollo de Software, con formación técnica y conocimientos de computación, Microsoft Office y herramientas digitales. Cuenta con experiencia laboral en vigilancia, monitoreo de cámaras de seguridad, atención al cliente y manejo de caja. Se caracteriza por su atención al detalle, trabajo en equipo, responsabilidad y disposición para aprender y desarrollarse profesionalmente en el área de tecnología.
+                    </p>
+                    <span class="mini-tip">
+                        <span class="ico-amber" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>
+                        </span>
+                        Haz clic en el recuadro para destacar
+                    </span>
+                </div>
+
+                <!-- BOTÓN CENTRADO DE DESCARGA DEL CURRÍCULUM EN PDF -->
+                <div class="cv-download-section">
+                    <p class="cv-download-label">
+                        <span class="ico-violet" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+                        </span>
+                        Descargar Currículum Vitae:
+                    </p>
+                    <div class="cv-download-buttons">
+                        <a href="CV_Jheify_Quijano.pdf" download="CV_Jheify_Jhafeth_Quijano_Ruiz.pdf" class="download-btn relief-btn">
+                            <span class="ico-rose" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M10 13h4"></path><path d="M10 17h4"></path></svg>
+                            </span>
+                            Descargar en PDF
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: EXPERIENCIA Y PRÁCTICAS -->
+            <section id="experiencia" class="tab-content">
+                <h2>Experiencia Laboral y Prácticas</h2>
+
+                <div class="timeline-item">
+                    <div class="dot active-dot"></div>
+                    <h3>Cajero y apoyo en mantenimiento de agujas de acceso</h3>
+                    <span class="fecha">Plaza Heredia | 15 de octubre de 2025 – Presente</span>
+                    <ul class="job-details">
+                        <li>Atención al cliente y apoyo en labores de caja.</li>
+                        <li>Apoyo en tareas relacionadas con el mantenimiento de agujas de acceso.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="dot"></div>
+                    <h3>Oficial de seguridad</h3>
+                    <span class="fecha">Goliat | Febrero de 2023 – inicios de octubre de 2025</span>
+                    <ul class="job-details">
+                        <li>Vigilancia y protección de un residencial.</li>
+                        <li>Monitoreo de cámaras de seguridad.</li>
+                        <li>Supervisión de las instalaciones y observación de situaciones que requirieran atención.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="dot"></div>
+                    <h3>Pasantía Escolar en Desarrollo de Software</h3>
+                    <span class="fecha">Betatech | Septiembre – Diciembre (3 meses)</span>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: FORMACIÓN ACADÉMICA -->
+            <section id="educacion" class="tab-content">
+                <h2>Formación Académica</h2>
+
+                <div class="edu-card">
+                    <h3>Técnico Medio en Informática – Desarrollo de Software</h3>
+                    <span class="fecha">IPEC de Santo Domingo de Heredia</span>
+                    <p class="status-ok">
+                        <span class="ico-emerald" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        Título aprobado y certificación obtenida.
+                    </p>
+                </div>
+
+                <div class="edu-card">
+                    <h3>Bachillerato en Educación Media</h3>
+                    <span class="fecha">Liceo de Santo Domingo de Heredia</span>
+                    <p class="status-ok">
+                        <span class="ico-emerald" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        Completado
+                    </p>
+                </div>
+
+                <div class="edu-card">
+                    <h3>Inglés Nivel 2</h3>
+                    <span class="fecha">IPEC de Santo Domingo de Heredia</span>
+                    <p class="status-ok">
+                        <span class="ico-emerald" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        Certificación obtenida.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: HABILIDADES Y COMPETENCIAS -->
+            <section id="habilidades" class="tab-content">
+                <h2>Habilidades y Competencias</h2>
+                <p class="hint-text">Toca cualquier habilidad para ver su detalle:</p>
+                <div class="skills-grid">
+                    <button type="button" class="skill-btn relief-btn" data-skill="dev" onclick="seleccionarHabilidad(this)">
+                        <span class="ico-cyan" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </span>
+                        Desarrollo de Software
+                    </button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="office" onclick="seleccionarHabilidad(this)">
+                        <span class="ico-amber" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </span>
+                        Microsoft Office
+                    </button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="ventas" onclick="seleccionarHabilidad(this)">
+                        <span class="ico-emerald" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </span>
+                        Ventas y Servicio al Cliente
+                    </button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="equipo" onclick="seleccionarHabilidad(this)">
+                        <span class="ico-sky" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
+                        </span>
+                        Trabajo en Equipo
+                    </button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="detalle" onclick="seleccionarHabilidad(this)">
+                        <span class="ico-rose" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </span>
+                        Atención al Detalle
+                    </button>
+                    <button type="button" class="skill-btn relief-btn" data-skill="responsabilidad" onclick="seleccionarHabilidad(this)">
+                        <span class="ico-violet" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                        </span>
+                        Responsabilidad y Aprendizaje
+                    </button>
+                </div>
+
+                <!-- PANEL DINÁMICO DE DETALLE DE HABILIDADES -->
+                <div id="skill-detail-panel" class="dev-stack-panel" aria-hidden="true"></div>
+            </section>
+
+            <!-- SECCIÓN 5: PROYECTOS -->
+            <section id="proyectos" class="tab-content">
+                <h2>Proyectos</h2>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <h3>
+                            <span class="ico-cyan" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="12" r="1"></circle><circle cx="18" cy="10" r="1"></circle></svg>
+                            </span>
+                            Hlidskjalf-Pixel-Realms
+                        </h3>
+                        <div class="project-actions">
+                            <button type="button" id="toggle-preview-btn" class="project-link-btn relief-btn" onclick="alternarVistaPreviaJuego()">
+                                <span class="ico-amber" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                </span>
+                                <span id="preview-btn-text">Vista previa en vivo</span>
+                            </button>
+                            <a href="https://jheify.github.io/Hlidskjalf-Pixel-Realms/" target="_blank" rel="noopener noreferrer" class="project-link-btn relief-btn">
+                                <span class="ico-emerald" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </span>
+                                Abrir Proyecto
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="project-desc">
+                        Videojuego web interactivo alojado en GitHub Pages con estética pixel art.
+                    </p>
+
+                    <a href="https://jheify.github.io/Hlidskjalf-Pixel-Realms/" target="_blank" rel="noopener noreferrer" class="project-url">
+                        https://jheify.github.io/Hlidskjalf-Pixel-Realms/
+                    </a>
+
+                    <!-- VISTA PREVIA INTERACTIVA DEL JUEGO -->
+                    <div id="game-preview-container" class="game-preview-box" aria-hidden="true">
+                        <div class="game-preview-bar">
+                            <span class="preview-dots">
+                                <span></span><span></span><span></span>
+                            </span>
+                            <span class="preview-title">Hlidskjalf-Pixel-Realms — Vista Previa</span>
+                            <button type="button" class="panel-close" onclick="alternarVistaPreviaJuego()">Cerrar ✕</button>
+                        </div>
+                        <div class="game-iframe-wrapper">
+                            <iframe
+                                id="game-preview-iframe"
+                                data-src="https://jheify.github.io/Hlidskjalf-Pixel-Realms/"
+                                title="Vista previa de Hlidskjalf-Pixel-Realms"
+                                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- PIE DE PÁGINA INTEGRADO AL FONDO -->
+        <footer>
+            <p>Jheify Jhafeth Quijano Ruiz &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- LÓGICA DE INTERACTIVIDAD (JAVASCRIPT) -->
+    <script>
+        const detallesHabilidades = {
+            dev: {
+                titulo: "Desarrollo de Software",
+                descripcion: "Construcción de lógica de programación, interfaces web y proyectos con enfoque práctico, incluyendo conocimientos de computación y uso de herramientas digitales.",
+                grupos: [
+                    {
+                        subtitulo: "Lenguajes de Programación",
+                        items: ["Python", "JavaScript", "Java", "C++", "HTML5"]
+                    },
+                    {
+                        subtitulo: "Frameworks y Herramientas",
+                        items: ["Node.js", "Capacitor"]
+                    }
+                ]
+            },
+            office: {
+                titulo: "Microsoft Office",
+                descripcion: "Manejo de Microsoft Office y herramientas digitales para documentación, organización de datos, reportes y presentaciones.",
+                grupos: [
+                    {
+                        subtitulo: "Herramientas de Office",
+                        items: ["Word", "Excel", "PowerPoint", "Outlook"]
+                    }
+                ]
+            },
+            ventas: {
+                titulo: "Ventas y Servicio al Cliente",
+                descripcion: "Trato cordial y resolutivo con el público, orientación al cliente y apoyo en procesos de caja y atención directa."
+            },
+            equipo: {
+                titulo: "Trabajo en Equipo",
+                descripcion: "Buena comunicación y coordinación con compañeros y jefaturas para resolver tareas y mantener la continuidad operativa."
+            },
+            detalle: {
+                titulo: "Atención al Detalle",
+                descripcion: "Revisión cuidadosa de datos, registros, código y procedimientos para prevenir errores y mantener calidad."
+            },
+            responsabilidad: {
+                titulo: "Responsabilidad y Aprendizaje",
+                descripcion: "Cumplimiento constante de obligaciones, adaptación rápida a nuevas herramientas y aprendizaje continuo en tecnología."
+            }
+        };
+
+        function abrirPestana(evt, nombrePestana) {
+            const contenidos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contenidos.length; i++) {
+                contenidos[i].classList.remove("active");
+            }
+
+            const botones = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < botones.length; i++) {
+                botones[i].classList.remove("active");
+            }
+
+            document.getElementById(nombrePestana).classList.add("active");
+
+            if (evt && evt.currentTarget && evt.currentTarget.classList.contains("tab-btn")) {
+                evt.currentTarget.classList.add("active");
+            }
+        }
+
+        function mostrarPerfilDirecto() {
+            const contenidos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contenidos.length; i++) {
+                contenidos[i].classList.remove("active");
+            }
+
+            const botones = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < botones.length; i++) {
+                botones[i].classList.remove("active");
+            }
+
+            document.getElementById("perfil").classList.add("active");
+        }
+
+        function copiarTelefonoDirecto(event) {
+            event.stopPropagation();
+            navigator.clipboard.writeText("6359-6515");
+            const elemento = document.getElementById("phone-text");
+            const textoOriginal = elemento.innerText;
+            elemento.innerText = "¡Copiado!";
+            elemento.style.color = "var(--purple-bright)";
+
+            setTimeout(() => {
+                elemento.innerText = textoOriginal;
+                elemento.style.color = "";
+            }, 2000);
+        }
+
+        function resaltarTexto(elemento) {
+            elemento.classList.toggle("highlighted");
+        }
+
+        function cerrarPanelHabilidad() {
+            const panel = document.getElementById("skill-detail-panel");
+            const items = document.querySelectorAll(".skill-btn");
+            items.forEach(item => item.classList.remove("skill-selected"));
+            panel.classList.remove("open");
+            panel.setAttribute("aria-hidden", "true");
+            panel.innerHTML = "";
+        }
+
+        function alternarBotonStack(boton) {
+            boton.classList.toggle("is-active");
+        }
+
+        function seleccionarHabilidad(elemento) {
+            const clave = elemento.getAttribute("data-skill");
+            const data = detallesHabilidades[clave];
+            const panel = document.getElementById("skill-detail-panel");
+            const yaActiva = elemento.classList.contains("skill-selected");
+
+            if (yaActiva || !data) {
+                cerrarPanelHabilidad();
+                return;
+            }
+
+            const items = document.querySelectorAll(".skill-btn");
+            items.forEach(item => item.classList.remove("skill-selected"));
+            elemento.classList.add("skill-selected");
+
+            let html = `
+                <div class="panel-header">
+                    <span class="panel-title">${data.titulo}</span>
+                    <button type="button" class="panel-close" onclick="cerrarPanelHabilidad()">Cerrar ✕</button>
+                </div>
+                <p class="skill-detail-desc">${data.descripcion}</p>
+            `;
+
+            if (data.grupos && data.grupos.length > 0) {
+                data.grupos.forEach(grupo => {
+                    const botonesHtml = grupo.items
+                        .map(item => `<button type="button" class="stack-btn relief-btn" onclick="alternarBotonStack(this)">${item}</button>`)
+                        .join("");
+
+                    html += `
+                        <div class="stack-group">
+                            <h3>${grupo.subtitulo}</h3>
+                            <div class="stack-tags">${botonesHtml}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            panel.innerHTML = html;
+            panel.classList.add("open");
+            panel.setAttribute("aria-hidden", "false");
+        }
+
+        function alternarVistaPreviaJuego() {
+            const contenedor = document.getElementById("game-preview-container");
+            const iframe = document.getElementById("game-preview-iframe");
+            const boton = document.getElementById("toggle-preview-btn");
+            const textoBoton = document.getElementById("preview-btn-text");
+            const estaAbierta = contenedor.classList.contains("open");
+
+            if (estaAbierta) {
+                contenedor.classList.remove("open");
+                contenedor.setAttribute("aria-hidden", "true");
+                boton.classList.remove("is-active");
+                textoBoton.innerText = "Vista previa en vivo";
+            } else {
+                if (!iframe.getAttribute("src")) {
+                    iframe.setAttribute("src", iframe.getAttribute("data-src"));
+                }
+                contenedor.classList.add("open");
+                contenedor.setAttribute("aria-hidden", "false");
+                boton.classList.add("is-active");
+                textoBoton.innerText = "Ocultar vista previa";
+            }
+        }
+    </script>
+</body>
+</html>
