@@ -70,6 +70,12 @@
                 </span>
                 Habilidades y Competencias
             </button>
+            <button type="button" class="tab-btn relief-btn" onclick="abrirPestana(event, 'proyectos')">
+                <span class="ico-violet" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </span>
+                Proyectos
+            </button>
         </nav>
 
         <!-- CONTENEDOR DE SECCIONES DINÁMICAS -->
@@ -223,6 +229,64 @@
 
                 <!-- PANEL DINÁMICO DE DETALLE DE HABILIDADES -->
                 <div id="skill-detail-panel" class="dev-stack-panel" aria-hidden="true"></div>
+            </section>
+
+            <!-- SECCIÓN 5: PROYECTOS -->
+            <section id="proyectos" class="tab-content">
+                <h2>Proyectos</h2>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <h3>
+                            <span class="ico-cyan" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="12" r="1"></circle><circle cx="18" cy="10" r="1"></circle></svg>
+                            </span>
+                            Hlidskjalf-Pixel-Realms
+                        </h3>
+                        <div class="project-actions">
+                            <button type="button" id="toggle-preview-btn" class="project-link-btn relief-btn" onclick="alternarVistaPreviaJuego()">
+                                <span class="ico-amber" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                </span>
+                                <span id="preview-btn-text">Vista previa en vivo</span>
+                            </button>
+                            <a href="https://jheify.github.io/Hlidskjalf-Pixel-Realms/" target="_blank" rel="noopener noreferrer" class="project-link-btn relief-btn">
+                                <span class="ico-emerald" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </span>
+                                Abrir Proyecto
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="project-desc">
+                        Videojuego web interactivo alojado en GitHub Pages con estética pixel art.
+                    </p>
+
+                    <a href="https://jheify.github.io/Hlidskjalf-Pixel-Realms/" target="_blank" rel="noopener noreferrer" class="project-url">
+                        https://jheify.github.io/Hlidskjalf-Pixel-Realms/
+                    </a>
+
+                    <!-- VISTA PREVIA INTERACTIVA DEL JUEGO -->
+                    <div id="game-preview-container" class="game-preview-box" aria-hidden="true">
+                        <div class="game-preview-bar">
+                            <span class="preview-dots">
+                                <span></span><span></span><span></span>
+                            </span>
+                            <span class="preview-title">Hlidskjalf-Pixel-Realms — Vista Previa</span>
+                            <button type="button" class="panel-close" onclick="alternarVistaPreviaJuego()">Cerrar ✕</button>
+                        </div>
+                        <div class="game-iframe-wrapper">
+                            <iframe
+                                id="game-preview-iframe"
+                                data-src="https://jheify.github.io/Hlidskjalf-Pixel-Realms/"
+                                title="Vista previa de Hlidskjalf-Pixel-Realms"
+                                loading="lazy"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
 
@@ -381,6 +445,29 @@
             panel.innerHTML = html;
             panel.classList.add("open");
             panel.setAttribute("aria-hidden", "false");
+        }
+
+        function alternarVistaPreviaJuego() {
+            const contenedor = document.getElementById("game-preview-container");
+            const iframe = document.getElementById("game-preview-iframe");
+            const boton = document.getElementById("toggle-preview-btn");
+            const textoBoton = document.getElementById("preview-btn-text");
+            const estaAbierta = contenedor.classList.contains("open");
+
+            if (estaAbierta) {
+                contenedor.classList.remove("open");
+                contenedor.setAttribute("aria-hidden", "true");
+                boton.classList.remove("is-active");
+                textoBoton.innerText = "Vista previa en vivo";
+            } else {
+                if (!iframe.getAttribute("src")) {
+                    iframe.setAttribute("src", iframe.getAttribute("data-src"));
+                }
+                contenedor.classList.add("open");
+                contenedor.setAttribute("aria-hidden", "false");
+                boton.classList.add("is-active");
+                textoBoton.innerText = "Ocultar vista previa";
+            }
         }
     </script>
 </body>
